@@ -103,8 +103,13 @@ h1{font-size:clamp(2.7rem,5.7vw,5.4rem);line-height:.98}
 .it button{width:100%;text-align:left;border:0;background:none;padding:20px 0;font-weight:700;color:#4b607e;transition:color .3s,padding .4s var(--out)}
 .it button:hover{color:var(--blue)}.it.open button{color:var(--ink);padding-bottom:10px}
 .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--out);visibility:hidden}
-.body p{overflow:hidden;max-width:32em;color:#334660;font-size:1.1rem}
-.open .body{grid-template-rows:1fr;visibility:visible}.open .body p{padding-bottom:26px}
+.body>div{overflow:hidden;min-height:0;padding-inline:4px;margin-inline:-4px}
+.body p{max-width:34em;color:#334660;font-size:1.1rem;margin-bottom:14px;text-wrap:pretty}
+.body ul{list-style:none;padding:0;margin:20px 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;font-weight:600}
+.body li{position:relative;padding-left:30px}
+.body li::before{content:"";position:absolute;left:0;top:.55em;width:19px;height:8px;border-radius:9px;background:var(--grad);rotate:var(--ang)}
+.ask{display:inline-block;font-weight:700;color:#0a4fe0;padding:8px 0;margin-bottom:22px;text-underline-offset:5px}.ask:hover{color:var(--ink)}
+.open .body{grid-template-rows:1fr;visibility:visible}
 .scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s;display:grid;place-items:center}
 .scene.on{opacity:1;visibility:visible}
 .scene:not(.on) *{animation:none!important}

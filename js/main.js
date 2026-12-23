@@ -212,8 +212,26 @@ ui();
 
 /* ---------- services ---------- */
 const items = $$('.it'), scenes = $$('.scene');
-items.forEach((it, n) => $('button', it).onclick = () => items.forEach((o, m) => {
-  o.classList.toggle('open', m === n); $('button', o).setAttribute('aria-expanded', m === n); scenes[m].classList.toggle('on', m === n);
+items.forEach((it, n) => $('button', it).onclick = () => {
+  const b = $('button', it), top = b.getBoundingClientRect().top, end = performance.now() + 560;
+  items.forEach((o, m) => {
+    o.classList.toggle('open', m === n); $('button', o).setAttribute('aria-expanded', m === n); scenes[m].classList.toggle('on', m === n);
+  });
+  // keep the tapped heading where it was while a taller item above it closes
+  let go = true; const stop = () => { go = false; };
+  addEventListener('wheel', stop, { once: true, passive: true }); addEventListener('touchmove', stop, { once: true, passive: true });
+  (function hold() {
+    if (!go) return; const d = b.getBoundingClientRect().top - top;
+    if (Math.abs(d) > .5) scrollBy({ top: d, behavior: 'instant' });
+    if (performance.now() < end) requestAnimationFrame(hold);
+  })();
+});
+
+/* quote links start the message for them, without overwriting anything they typed */
+let auto = '';
+$$('.ask').forEach(a => a.addEventListener('click', () => {
+  const m = $('#m'); if (m.value === auto) m.value = auto = 'I’d like a quote for ' + a.dataset.ask + '.';
+  setTimeout(() => $('#n').focus({ preventScroll: true }), calm ? 0 : 900);
 }));
 
 /* ---------- app showcase: a deck you swipe, like the app itself ---------- */
