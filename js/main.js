@@ -216,6 +216,34 @@ items.forEach((it, n) => $('button', it).onclick = () => items.forEach((o, m) =>
   o.classList.toggle('open', m === n); $('button', o).setAttribute('aria-expanded', m === n); scenes[m].classList.toggle('on', m === n);
 }));
 
+/* ---------- app showcase: a deck you swipe, like the app itself ---------- */
+const deck = $('#deck'); let cards = $$('figure', deck), flying = false, touched = false;
+const lay = () => cards.forEach((c, n) => {
+  c.style.zIndex = 9 - n; c.style.opacity = 1; c.setAttribute('aria-hidden', n > 0);
+  c.style.transform = n ? `translateY(${n * 16}px) rotate(${n % 2 ? 4 : -4}deg) scale(${1 - n * .035})` : 'none';
+});
+function fling(dir = 1) {
+  if (flying) return; flying = true; const c = cards[0]; c.classList.remove('drag');
+  c.style.transform = `translateX(${dir * 115}%) rotate(${dir * 18}deg)`; c.style.opacity = 0;
+  setTimeout(() => {
+    cards = [...cards.slice(1), c]; c.classList.add('drag'); lay(); void c.offsetWidth; c.classList.remove('drag'); flying = false;
+  }, calm ? 0 : 360);
+}
+let sx = null, dx = 0;
+deck.onpointerdown = e => { if (e.button || flying) return; touched = true; sx = e.clientX; dx = 0; deck.setPointerCapture(e.pointerId); cards[0].classList.add('drag'); };
+deck.onpointermove = e => { if (sx === null) return; dx = e.clientX - sx; cards[0].style.transform = `translateX(${dx}px) rotate(${dx / 26}deg)`; };
+deck.onpointerup = deck.onpointercancel = e => {
+  if (sx === null) return; sx = null; cards[0].classList.remove('drag');
+  if (e.type === 'pointerup' && Math.abs(dx) > 70) fling(Math.sign(dx)); else lay();
+};
+$('#next').onclick = () => { touched = true; fling(1); };
+lay();
+/* plays through once when it comes into view, then it's the visitor's turn */
+if (!calm) new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting) return; o.disconnect(); let n = 0;
+  const t = setInterval(() => { if (touched || still || n++ >= 3) return clearInterval(t); fling(1); }, 2300);
+}, { threshold: .6 }).observe(deck);
+
 /* ---------- about: words light up as you read ---------- */
 const lit = $('#lit');
 lit.innerHTML = lit.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
