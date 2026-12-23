@@ -265,7 +265,8 @@ cite{display:block;font-style:normal;font-weight:700;margin-top:14px;color:#cfe4
 .ft-in{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}.ft img{width:200px;height:auto}
 .ft nav{display:flex;flex-wrap:wrap;gap:6px 26px}.ft a{text-decoration:none;padding:8px 0}.ft a:hover{color:#fff;text-decoration:underline}
 
-@media (max-width:1080px){.tel{display:none}#nav{gap:20px}}
+@media (max-width:1180px){.tel{display:none}}
+@media (max-width:1040px){.top-in{gap:20px}#nav{gap:15px}#nav a{font-size:.93rem}#nav .nav-cta{padding:10px 16px}}
 @media (max-width:900px){
   .wrap{width:calc(100% - 40px)}
   .top-in{height:66px;gap:12px}.logo{margin-right:auto}.logo img{width:226px}
