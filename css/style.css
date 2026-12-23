@@ -20,7 +20,7 @@ h2{font-size:clamp(2.2rem,4.8vw,4.25rem)}
 /* header */
 .top{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
 .top-in{display:flex;align-items:center;gap:28px;height:76px}
-.logo img{width:232px;height:auto}
+.logo img{width:268px;height:auto}
 #nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 #nav a{text-decoration:none;font-weight:500;font-size:.98rem;white-space:nowrap;padding:10px 0;background:linear-gradient(var(--cyan),var(--cyan)) 0 80%/0 2px no-repeat;transition:background-size .35s var(--out)}
 #nav a:hover{background-size:100% 2px}
@@ -194,7 +194,7 @@ cite{display:block;font-style:normal;font-weight:700;margin-top:14px;color:#cfe4
 @media (max-width:1080px){.tel{display:none}#nav{gap:20px}}
 @media (max-width:900px){
   .wrap{width:calc(100% - 40px)}
-  .top-in{height:66px;gap:12px}.logo{margin-right:auto}.logo img{width:196px}
+  .top-in{height:66px;gap:12px}.logo{margin-right:auto}.logo img{width:226px}
   .burger{display:grid;place-content:center;gap:8px;width:46px;height:46px;border:0;background:none;padding:0}
   .burger i{width:26px;height:3px;border-radius:3px;background:#fff;transition:transform .3s}
   .burger[aria-expanded=true] i:nth-of-type(1){transform:translateY(5.5px) rotate(45deg)}.burger[aria-expanded=true] i:nth-of-type(2){transform:translateY(-5.5px) rotate(-45deg)}
