@@ -221,6 +221,46 @@ cite{display:block;font-style:normal;font-weight:700;margin-top:14px;color:#cfe4
 .quote textarea{resize:vertical}.quote ::placeholder{color:#5b6c85;opacity:1}.quote :is(input,textarea):focus{outline:0;border-color:var(--blue)}
 .status:empty{display:none}
 
+/* portfolio page: large, still, two across */
+.pf-more{margin-top:40px}
+#nav a[aria-current=page]{background-size:100% 2px}
+.wp{background:var(--paper);padding:clamp(48px,6vw,88px) 0 clamp(72px,9vw,128px)}
+.wp-head{display:flex;justify-content:space-between;align-items:end;gap:20px 60px}
+.wp-head h1{white-space:nowrap}
+.wp-head p{max-width:32em;font-size:1.15rem;color:#334660;text-wrap:pretty}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(30px,4vw,52px) 0 clamp(30px,3.6vw,48px)}
+.flt button{min-height:46px;padding:0 20px;border:2px solid #b9c8dc;border-radius:99px;background:none;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.flt button:hover{border-color:var(--ink)}
+.flt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.works{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,5.4vw,80px) clamp(28px,3.6vw,52px)}
+.work[hidden]{display:none}
+.work a{display:block;text-decoration:none}
+.shot{border-radius:18px;overflow:hidden;background:#dbe6f4;box-shadow:0 0 0 1px rgb(7 20 38/.1),0 24px 50px -26px rgb(7 40 90/.5);transition:box-shadow .45s var(--out),transform .45s var(--out)}
+.shot img{width:100%;height:auto}
+.work a:focus-visible{outline-offset:22px;border-radius:18px;outline-color:var(--blue)}
+.info{padding:22px 4px 0}
+.info h2{font-size:clamp(1.45rem,2.2vw,1.95rem);line-height:1.1;letter-spacing:-.02em}
+.info p{margin:8px 0 10px;color:#334660;font-size:1.08rem}
+.info span{font-weight:700;color:#0a4fe0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.info span{display:inline-block;border-radius:2px;transition:background .25s,color .25s,box-shadow .25s}
+/* hover or keyboard focus: the site steps toward you and its link becomes a button */
+@media (hover:hover){.work a:hover .shot{transform:translateY(-10px) scale(1.035);box-shadow:0 0 0 1px rgb(7 20 38/.08),0 50px 80px -30px rgb(7 40 90/.65)}
+.work a:hover .info span{background:var(--blue);color:#fff;box-shadow:0 0 0 9px var(--blue);text-decoration-color:transparent}}
+.work a:focus-visible .shot{transform:translateY(-10px) scale(1.035);box-shadow:0 0 0 1px rgb(7 20 38/.08),0 50px 80px -30px rgb(7 40 90/.65)}
+.work a:focus-visible .info span{background:var(--blue);color:#fff;box-shadow:0 0 0 9px var(--blue);text-decoration-color:transparent}
+.work a:active .shot{transform:translateY(-4px) scale(1.015)}
+@media (prefers-reduced-motion:reduce){.work a .shot{transform:none!important}}
+@media (min-width:901px){
+  .works:not(.some) .work:first-child{grid-column:1/-1}
+  .works:not(.some) .work:first-child a{display:grid;grid-template-columns:2fr 1fr;gap:clamp(28px,3.6vw,52px);align-items:end}
+  .works:not(.some) .work:first-child h2{font-size:clamp(2rem,3.2vw,2.9rem);line-height:1}
+}
+.wp-end{background:var(--deep);color:#fff;padding:clamp(56px,7vw,96px) 0}
+.wp-end .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}.wp-end h2{margin-right:auto}
+.wp-tel{font-weight:700;text-underline-offset:5px;padding:10px 0}
+@media (max-width:900px){.wp-head{flex-direction:column;align-items:start}.wp-end h2{width:100%}}
+@media (max-width:760px){.works{grid-template-columns:minmax(0,1fr)}.shot{border-radius:14px}.flt button{padding:0 16px}}
+
 .ft{background:#040d1a;color:#c9d8ec;padding:40px 0}
 .ft-in{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}.ft img{width:200px;height:auto}
 .ft nav{display:flex;flex-wrap:wrap;gap:6px 26px}.ft a{text-decoration:none;padding:8px 0}.ft a:hover{color:#fff;text-decoration:underline}

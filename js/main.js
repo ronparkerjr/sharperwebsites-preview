@@ -75,7 +75,9 @@ const load = i => {
 };
 const T = { hold: 1500, wipe: 1500, read: 4600, next: 1000 }, ORDER = ['hold', 'wipe', 'read', 'next'];
 const TOTAL = T.hold + T.wipe + T.read + T.next;
-const S = { i: 0, ph: 'hold', t: 0, p: 0, y: 0, playing: !calm, target: null, manual: false };
+// index.html?show=cedar#work opens on that project
+const first = Math.max(0, P.findIndex(p => p.k === new URLSearchParams(location.search).get('show')));
+const S = { i: first, ph: 'hold', t: 0, p: 0, y: 0, playing: !calm, target: null, manual: false };
 const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, soft = t => t * t * (3 - 2 * t);
 const JIT = [.35, .95, 0, .6, .2, 1, .45, .1, .8], J = .34;
 let W = 0, H = 0, geo;
@@ -206,8 +208,8 @@ cv.onkeydown = e => {
   if (v !== null) { e.preventDefault(); to(v); }
 };
 new ResizeObserver(size).observe(cv);
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); load(0).then(() => { if (calm) { S.p = .5; S.manual = true; playB.hidden = true; } kick(); }); load(1); } }, { rootMargin: '700px' }).observe(cv);
-new IntersectionObserver(([e]) => { seen = e.isIntersecting && P[0].ready; if (seen) P[0].ready.then(kick); }, { threshold: .35 }).observe(cv);
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); load(S.i).then(() => { if (calm) { S.p = .5; S.manual = true; playB.hidden = true; } kick(); }); load(S.i + 1); } }, { rootMargin: '700px' }).observe(cv);
+new IntersectionObserver(([e]) => { seen = e.isIntersecting && P[S.i].ready; if (seen) P[S.i].ready.then(kick); }, { threshold: .35 }).observe(cv);
 ui();
 
 /* ---------- services ---------- */
