@@ -55,6 +55,7 @@ $('#start').onsubmit = e => {
 };
 
 /* ---------- before / after ---------- */
+const ONE_BLUE = '#0a3a9e';   // one background for every project; set to null to use each project's own color (t)
 const P = [
   { k: 'timber', n: 'Maine Timber Frames', c: 'Timber framing', t: '#274350', u: 'https://ronparkerjr.github.io/mainetimberframes/', d: 'The barn raising moved out of a small slideshow and now fills the page.' },
   { k: 'haz', n: 'HazWaste Solutions', c: 'Waste disposal', t: '#0a3a9e', u: 'https://hazwastesolutions.your-wonderful-website.com/', d: 'A five-field form became a single box and one clear promise.' },
@@ -143,7 +144,7 @@ function ui() {
   const i = S.ph === 'next' && S.t / T.next > .4 ? (S.i + 1) % P.length : S.i, p = P[i];
   const after = i === S.i && S.p >= .5 ? 1 : 0;
   if (i !== shown) {
-    shown = i; ba.style.setProperty('--tint', p.t); $('#note').textContent = p.d; $('#visit').href = p.u;
+    shown = i; ba.style.setProperty('--tint', ONE_BLUE || p.t); $('#note').textContent = p.d; $('#visit').href = p.u;
     $('#visit').setAttribute('aria-label', `Visit the new ${p.n} site (opens in a new tab)`);
     $('#url').textContent = p.n; tabs.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
   }
