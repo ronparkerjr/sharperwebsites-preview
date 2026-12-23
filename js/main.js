@@ -57,11 +57,11 @@ $('#start').onsubmit = e => {
 /* ---------- before / after ---------- */
 const P = [
   { k: 'timber', n: 'Maine Timber Frames', c: 'Timber framing', t: '#274350', u: 'https://ronparkerjr.github.io/mainetimberframes/', d: 'The barn raising moved out of a small slideshow and now fills the page.' },
-  { k: 'wff', n: 'Westerville Fire Fighters Memorial', c: 'Nonprofit', t: '#1d2f66', u: 'https://wffmemorial.org/', d: 'Red text on black became a readable tribute, with the donate button up front.' },
   { k: 'haz', n: 'HazWaste Solutions', c: 'Waste disposal', t: '#0a3a9e', u: 'https://hazwastesolutions.your-wonderful-website.com/', d: 'A five-field form became a single box and one clear promise.' },
   { k: 'estate', n: 'Estate Alley Group', c: 'Real estate', t: '#454038', u: 'https://seewhatworks.com/', d: 'Listings, home values and consultations are now one click from the top.' },
   { k: 'tb', n: 'Teaching Believers', c: 'Author and ministry', t: '#0e444c', u: 'https://teachingbelievers.com/', d: 'The first screen now tells the whole story: the people, the books and the reach.' },
-  { k: 'cedar', n: 'Cedar Construction Group', c: 'Custom homes', t: '#57271b', u: 'https://cedarconstructiongroup.your-wonderful-website.com/', d: 'The home is brighter, the headline is readable and the estimate button stands out.' }
+  { k: 'cedar', n: 'Cedar Construction Group', c: 'Custom homes', t: '#57271b', u: 'https://cedarconstructiongroup.your-wonderful-website.com/', d: 'The home is brighter, the headline is readable and the estimate button stands out.' },
+  { k: 'wff', n: 'Westerville Fire Fighters Memorial', c: 'Nonprofit', t: '#1d2f66', u: 'https://wffmemorial.org/', d: 'Red text on black became a readable tribute, with the donate button up front.' }
 ];
 const cv = $('#cv'), cx = cv.getContext('2d'), ba = $('#work'), frame = $('#frame'), playB = $('#play'), segB = $$('.seg button');
 const small = innerWidth < 700 ? '-m' : '';
