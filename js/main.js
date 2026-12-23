@@ -67,7 +67,10 @@ const cv = $('#cv'), cx = cv.getContext('2d'), ba = $('#work'), frame = $('#fram
 const small = innerWidth < 700 ? '-m' : '';
 const load = i => {
   const p = P[(i + P.length) % P.length];
-  return p.ready ||= Promise.all(['before', 'after'].map(s => { const m = new Image(); m.src = `img/${p.k}-${s}${small}.webp`; p[s] = m; return m.decode().catch(() => {}); }));
+  return p.ready ||= Promise.all(['before', 'after'].map(s => { const m = new Image(); m.src = `img/${p.k}-${s}${small}.webp`; p[s] = m; return m.decode().catch(() => {}); })).then(() => {
+    p.ok = p.before.naturalWidth > 0 && p.after.naturalWidth > 0;
+    if (!p.ok) setTimeout(() => { p.ready = null; }, 3000);   // download failed: allow another try
+  });
 };
 const T = { hold: 1500, wipe: 1500, read: 4600, next: 1000 }, ORDER = ['hold', 'wipe', 'read', 'next'];
 const TOTAL = T.hold + T.wipe + T.read + T.next;
@@ -99,7 +102,7 @@ function bars(p, lead) {
 function pic(im, y) {
   if (!im || !im.naturalWidth) return;
   let w = W, h = im.naturalHeight * W / im.naturalWidth, x = 0;
-  if (H > W) { w = W * 1.55; h = im.naturalHeight * w / im.naturalWidth; x = (W - w) / 2; }
+  if (H > W * .7) { w = Math.max(W, H * 1.6); h = im.naturalHeight * w / im.naturalWidth; x = (W - w) / 2; }
   if (h < H) { w *= H / h; x = (W - w) / 2; h = H; }
   cx.drawImage(im, x, -y * Math.min(h - H, H * 1.7), w, h);
 }
@@ -155,7 +158,9 @@ const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimatio
 function tick(now) {
   raf = 0; const dt = Math.min(now - last, 60); last = now; let busy = false;
   if (S.playing && seen) {
-    busy = true; S.t += dt;
+    busy = true;
+    // never run ahead of the images on a slow connection
+    if (P[S.i].ok && (S.ph !== 'read' || P[(S.i + 1) % P.length].ok || S.t + dt < T.read)) S.t += dt; else load(S.i + (P[S.i].ok ? 1 : 0));
     if (S.t >= T[S.ph]) {
       S.t = 0; const o = ORDER.indexOf(S.ph);
       if (S.ph === 'next') { S.i = (S.i + 1) % P.length; S.p = 0; S.y = 0; load(S.i + 1); }
