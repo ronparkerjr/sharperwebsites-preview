@@ -83,7 +83,7 @@ const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, soft = t => t
 const JIT = [.35, .95, 0, .6, .2, 1, .45, .1, .8], J = .34;
 let W = 0, H = 0, geo;
 
-$('#tabs').innerHTML = P.map(p => `<button aria-pressed="false">${p.n}<small>${p.c}</small></button>`).join('');
+$('#tabs').innerHTML = P.map(p => `<button aria-pressed="false"><span><u>${p.n}</u></span><small>${p.c}</small></button>`).join('');
 const tabs = $$('#tabs button');
 
 function size() {

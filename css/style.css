@@ -93,6 +93,10 @@ h1{font-size:clamp(2.7rem,5.7vw,5.4rem);line-height:.98}
 .tabs button::before,.tabs button::after{content:"";position:absolute;left:0;top:0;height:5px;width:100%;border-radius:9px;background:rgb(255 255 255/.28)}
 .tabs button::after{background:#fff;transform-origin:0 0;clip-path:inset(0 calc(100% - var(--k,0)*100%) 0 0 round 9px)}
 .tabs button:hover,.tabs button[aria-pressed=true]{opacity:1}
+/* cyan underline draws in beneath the project that is showing */
+.tabs u{text-decoration:none;padding-bottom:4px;background:linear-gradient(var(--cyan),var(--cyan)) 0 100%/0 3px no-repeat;transition:background-size .6s var(--out)}
+.tabs [aria-pressed=true] u{background-size:100% 3px}
+.tabs button small{margin-top:2px}
 
 /* the frame is sized from the screen height so heading + whole frame are visible together */
 @media (min-width:901px){
