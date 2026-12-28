@@ -153,11 +153,12 @@ function ui() {
   }
   if (after !== lastSide) { lastSide = after; segB.forEach((b, n) => b.setAttribute('aria-pressed', n === after)); }
   const v = Math.round(S.p * 100); cv.setAttribute('aria-valuenow', v); cv.setAttribute('aria-valuetext', `${p.n}, ${v}% new design`);
+  frame.classList.toggle('stopped', !S.playing && !drag && !calm);
   frame.classList.toggle('cmp', S.manual && S.p > .12 && S.p < .88);
   let done = S.t; for (const o of ORDER) { if (o === S.ph) break; done += T[o]; }
   tabs.forEach((b, n) => b.style.setProperty('--k', n !== S.i ? 0 : S.playing ? done / TOTAL : 1));
 }
-let raf = 0, last = 0, seen = false;
+let raf = 0, last = 0, seen = false, drag = false;
 const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 function tick(now) {
   raf = 0; const dt = Math.min(now - last, 60); last = now; let busy = false;
@@ -188,6 +189,11 @@ function setPlaying(on) {
 }
 function to(p, byHand = true) { setPlaying(false); S.manual = byHand; if (calm) { S.p = p; S.y = 0; S.target = null; } else S.target = p; kick(); }
 playB.onclick = () => setPlaying(!S.playing);
+// start this project over from its old website, then carry on through the rest
+$('#again').onclick = e => {
+  if (!e.detail) cv.focus({ preventScroll: true });
+  setPlaying(true); Object.assign(S, { ph: 'hold', t: 0, p: 0, y: 0 }); kick();
+};
 segB.forEach(b => b.onclick = () => to(+b.dataset.p, false));
 tabs.forEach((b, n) => b.onclick = async () => {
   await load(n); load(n + 1);
@@ -199,10 +205,9 @@ const at = e => {
   const r = cv.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2;
   return clamp((x / r.width + .5) * 1.04 - .02);          // follow the pointer left to right
 };
-let drag = false;
 cv.onpointerdown = e => { if (e.button) return; drag = true; cv.setPointerCapture(e.pointerId); to(at(e)); };
 cv.onpointermove = e => { if (drag) to(at(e)); };
-cv.onpointerup = cv.onpointercancel = () => drag = false;
+cv.onpointerup = cv.onpointercancel = () => { drag = false; kick(); };
 cv.onkeydown = e => {
   const m = { ArrowRight: .08, ArrowUp: .08, ArrowLeft: -.08, ArrowDown: -.08 }[e.key];
   const v = e.key === 'Home' ? 0 : e.key === 'End' ? 1 : m ? clamp((S.target ?? S.p) + m) : null;
