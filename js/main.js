@@ -57,6 +57,7 @@ $('#start').onsubmit = e => {
 /* ---------- before / after ---------- */
 const ONE_BLUE = '#0a3a9e';   // one background for every project; set to null to use each project's own color (t)
 const P = [
+  { k: 'anchor', n: 'Anchor of Hope Church', c: 'Church', t: '#1f2a44', u: 'https://anchor-of-hope.your-wonderful-website.com/', d: 'A warmer welcome, with service times, the address and a way to watch online right at the top.' },
   { k: 'timber', n: 'Maine Timber Frames', c: 'Timber framing', t: '#274350', u: 'https://ronparkerjr.github.io/mainetimberframes/', d: 'The barn raising moved out of a small slideshow and now fills the page.' },
   { k: 'haz', n: 'HazWaste Solutions', c: 'Waste disposal', t: '#0a3a9e', u: 'https://hazwastesolutions.your-wonderful-website.com/', d: 'A five-field form became a single box and one clear promise.' },
   { k: 'estate', n: 'Estate Alley Group', c: 'Real estate', t: '#454038', u: 'https://seewhatworks.com/', d: 'Listings, home values and consultations are now one click from the top.' },
