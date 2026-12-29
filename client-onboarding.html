@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Client Form | Sharper Websites</title>
+<meta name="description" content="The form new Sharper Websites clients fill in so we can start their website.">
+<!-- Keep this line after launch too: the page is only for clients who are sent the link -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071426">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/onboarding.css?v=1">
+</head>
+<body class="onb">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html" aria-label="Sharper Websites, home"><img src="img/logo.webp" width="660" height="120" alt="Sharper Websites"></a>
+    <a class="tel" href="tel:+16145569148">614-556-9148</a>
+  </div>
+</header>
+<main id="main">
+<section class="ob-head"><div class="wrap">
+<h1><span class="focus">Welcome aboard!</span><br>Let’s build your website.</h1>
+<p class="lede">Tell us about your business, your domain and your accounts, so we can get to work. The highlighted questions about your domain and hosting matter most, because we can’t put your website online without them. For most others, skip anything you don’t know.</p>
+</div></section>
+
+<section class="ob-body"><div class="wrap">
+<nav class="toc" aria-label="Form sections">
+<ol>
+<li><a href="#s-you">You and your business</a></li>
+<li><a href="#s-domain">Domain name</a></li>
+<li><a href="#s-site">Current website</a></li>
+<li><a href="#s-email">Business email</a></li>
+<li><a href="#s-social">Social media and listings</a></li>
+<li><a href="#s-services">Services</a></li>
+<li><a href="#s-customers">Customers and goals</a></li>
+<li><a href="#s-look">Logo and style</a></li>
+<li><a href="#s-pages">Pages and features</a></li>
+<li><a href="#s-files">Photos and files</a></li>
+<li><a href="#s-launch">Launch</a></li>
+</ol>
+</nav>
+
+<form id="onboard" autocomplete="on">
+<div class="note"><p><b>Please don’t type any passwords into this form.</b> Where we need access to an account, we’ll show you how to invite us safely.</p>
+<p>Your answers are saved in this browser as you type, so you can close the page and finish later on the same device.</p></div>
+
+<fieldset id="s-you"><legend>You and your business</legend>
+<p class="hint">Who we’ll be working with, and the details customers will see on your website.</p>
+<div class="fields">
+<label>Your name (required)<input name="Contact name" autocomplete="name" required></label>
+<label>Your role<input name="Role" placeholder="Owner, office manager…" autocomplete="organization-title"></label>
+<label>Your email (required)<input name="email" type="email" autocomplete="email" required></label>
+<label>Your phone<input name="Contact phone" type="tel" autocomplete="tel"></label>
+<label>Best way to reach you<select name="Best way to reach"><option value="">Choose one</option><option>Phone call</option><option>Text message</option><option>Email</option></select></label>
+<label>Who gives final approval on the website?<input name="Final approval" placeholder="Me, or someone else’s name"></label>
+<label class="full">Email for invoices, if different<input name="Billing email" type="email"></label>
+</div>
+<h3>Shown on the website</h3>
+<div class="fields">
+<label class="full">Business name, exactly as it should appear (required)<input name="Business name" autocomplete="organization" required></label>
+<label>Public phone number<input name="Public phone" type="tel"></label>
+<label>Public email address<input name="Public email" type="email"></label>
+<label class="full">Business address<input name="Business address" autocomplete="street-address"></label>
+<fieldset class="full pick"><legend>Should the address appear on the website?</legend><div>
+<label><input type="radio" name="Show address" value="Yes, show it">Yes, show it</label>
+<label><input type="radio" name="Show address" value="No, keep it private">No, keep it private</label>
+<label><input type="radio" name="Show address" value="City only">City only</label></div></fieldset>
+<label>Business hours<textarea name="Business hours" placeholder="Mon to Fri, 8am to 5pm"></textarea></label>
+<label>Cities or areas you serve<textarea name="Service area" placeholder="Columbus, Westerville, Dublin…"></textarea></label>
+<label>Year the business started<input name="Year started" inputmode="numeric" maxlength="4"></label>
+<label>Licenses, insurance or certifications<input name="Licenses and certifications"></label>
+</div></fieldset>
+
+<fieldset id="s-domain"><legend>Domain name</legend>
+<p class="hint">Your domain is your web address, like yourbusiness.com. The registrar is the company you pay for it, usually once a year.</p>
+<div class="key"><p class="why"><b>We need these answers to put your website online.</b> Your domain has settings, called DNS records and name servers, that tell browsers where to find your website. To point them at your new site, we need to know where your domain is registered and who can sign in there. You stay the owner of your domain.</p>
+<div class="fields">
+<fieldset class="full pick" data-key="Do you already have a domain?"><legend>Do you already have a domain? (required)</legend><div>
+<label><input type="radio" name="Has a domain" value="Yes">Yes</label>
+<label><input type="radio" name="Has a domain" value="No, I need one">No, I need one</label>
+<label><input type="radio" name="Has a domain" value="Not sure">Not sure</label></div></fieldset>
+<label class="full" data-if="Has a domain" data-is="No, I need one">Domain names you’d like, in order<textarea name="Domain ideas" placeholder="yourbusiness.com"></textarea></label>
+<p class="tip full" data-if="Has a domain" data-is="Not sure">That’s all right, we’ll find out together. If you have a website, or email at your own web address, you almost certainly have a domain.</p>
+<div class="fields full" data-if="Has a domain" data-is="Yes|">
+<label data-key="Your domain">Your domain (required)<input name="Domain" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com"></label>
+<label data-key="Registrar">Registrar (required)<select name="Domain registrar"><option value="">Choose one</option><option>I’m not sure</option><option>GoDaddy</option><option>Namecheap</option><option>Squarespace (including old Google Domains)</option><option>Network Solutions</option><option>Cloudflare</option><option>Hostinger</option><option>Bluehost</option><option>IONOS</option><option>Wix</option><option>Porkbun</option><option>Name.com</option><option>Other</option></select></label>
+<p class="tip full" data-if="Domain registrar" data-is="I’m not sure">That’s all right. Search your email for “domain renewal”, or look for a yearly charge on your card statement. We can often look it up from your domain name too.</p>
+<label class="full" data-if="Domain registrar" data-is="Other" data-key="Which registrar?">Which registrar? (required)<input name="Other registrar"></label>
+<label data-key="Who can sign in to your domain account?">Who can sign in to that account? (required)<select name="Domain account access"><option value="">Choose one</option><option>I can</option><option>Someone at my business</option><option>A past web designer or company</option><option>Nobody we know of</option><option>I’m not sure</option></select></label>
+<label>Their name and contact details, if not you<input name="Domain account contact"></label>
+<p class="tip full" data-if="Domain account access" data-is="Nobody we know of|I’m not sure">Thanks for telling us. We can’t launch until someone can sign in to this account, and getting back in can take a while, so we’ll help you start on it early.</p>
+<label class="full">Any other domains you own<input name="Other domains" autocapitalize="none" spellcheck="false"></label>
+</div>
+</div></div></fieldset>
+
+<fieldset id="s-site"><legend>Current website</legend>
+<p class="hint">Hosting is the company that keeps your website online. It may be the same company as your domain.</p>
+<div class="key"><p class="why"><b>We need to know where your website lives now.</b> It lets us save what you want to keep and switch to the new site without surprises, such as your email stopping.</p>
+<div class="fields">
+<fieldset class="full pick" data-key="Do you have a website now?"><legend>Do you have a website now? (required)</legend><div>
+<label><input type="radio" name="Has a website" value="Yes">Yes</label>
+<label><input type="radio" name="Has a website" value="No">No</label></div></fieldset>
+<div class="fields full" data-if="Has a website" data-not="No">
+<label class="full">Website address<input name="Current website" inputmode="url" autocapitalize="none" spellcheck="false"></label>
+<label data-key="Hosting company">Hosting company (required)<select name="Current hosting"><option value="">Choose one</option><option>I’m not sure</option><option>GoDaddy</option><option>Bluehost</option><option>HostGator</option><option>Hostinger</option><option>SiteGround</option><option>WP Engine</option><option>IONOS</option><option>Wix</option><option>Squarespace</option><option>Shopify</option><option>A web designer hosts it</option><option>Other</option></select></label>
+<label>What it was built with<select name="Current platform"><option value="">Choose one</option><option>I’m not sure</option><option>WordPress</option><option>Wix</option><option>Squarespace</option><option>Shopify</option><option>GoDaddy Website Builder</option><option>Weebly</option><option>Duda</option><option>Custom built</option><option>Other</option></select></label>
+<p class="tip full" data-if="Current hosting" data-is="I’m not sure">That’s all right. Look for a monthly or yearly hosting bill, or ask whoever built the site. We can often work it out from your website address too.</p>
+<label class="full" data-if="Current hosting" data-is="Other" data-key="Which hosting company?">Which hosting company? (required)<input name="Other hosting"></label>
+<label data-key="Who can sign in to your hosting?">Who can sign in to the hosting? (required)<select name="Hosting account access"><option value="">Choose one</option><option>I can</option><option>Someone at my business</option><option>A past web designer or company</option><option>Nobody we know of</option><option>I’m not sure</option></select></label>
+<label>Their name and contact details, if not you<input name="Hosting account contact"></label>
+<p class="tip full" data-if="Hosting account access" data-is="Nobody we know of|I’m not sure">Thanks for telling us. We’ll help you find out who has access, so nothing on your current website gets lost.</p>
+</div></div></div>
+<div class="fields after">
+<div class="fields full" data-if="Has a website" data-not="No">
+<label>What should we keep?<textarea name="Keep from current site" placeholder="Text, photos, a page that ranks well…"></textarea></label>
+<label>What isn’t working?<textarea name="Problems with current site"></textarea></label>
+</div>
+<fieldset class="full pick"><legend>Which of these do you already use?</legend><div>
+<label><input type="checkbox" name="Tracking and ads" value="Google Analytics">Google Analytics</label>
+<label><input type="checkbox" name="Tracking and ads" value="Google Search Console">Google Search Console</label>
+<label><input type="checkbox" name="Tracking and ads" value="Google Ads">Google Ads</label>
+<label><input type="checkbox" name="Tracking and ads" value="Facebook or Instagram ads">Facebook or Instagram ads</label>
+<label><input type="checkbox" name="Tracking and ads" value="Call tracking number">Call tracking number</label>
+<label><input type="checkbox" name="Tracking and ads" value="Not sure">Not sure</label></div></fieldset>
+</div></fieldset>
+
+<fieldset id="s-email"><legend>Business email</legend>
+<p class="hint">Email often runs through your domain. Knowing how yours is set up helps us keep it working when the new website goes live.</p>
+<div class="fields">
+<fieldset class="full pick"><legend>Do you have email at your own domain, like you@yourbusiness.com?</legend><div>
+<label><input type="radio" name="Domain email" value="Yes">Yes</label>
+<label><input type="radio" name="Domain email" value="No">No</label>
+<label><input type="radio" name="Domain email" value="No, but I’d like it">No, but I’d like it</label>
+<label><input type="radio" name="Domain email" value="Not sure">Not sure</label></div></fieldset>
+<label data-if="Domain email" data-is="Yes">Email provider<select name="Email provider"><option value="">Choose one</option><option>I’m not sure</option><option>Google Workspace (Gmail)</option><option>Microsoft 365 (Outlook)</option><option>GoDaddy</option><option>Zoho</option><option>Through my web hosting</option><option>Other</option></select></label>
+<label data-if="Domain email" data-is="Yes">Addresses that must keep working<textarea name="Email addresses in use" placeholder="info@, sales@…"></textarea></label>
+<label class="full">Where should messages from your new website go?<input name="Send website messages to" placeholder="One or more email addresses"></label>
+</div></fieldset>
+
+<fieldset id="s-social"><legend>Social media and listings</legend>
+<p class="hint">Paste the link to each page you have. Leave the rest blank.</p>
+<div class="fields">
+<label class="full">Google Business Profile<input name="Google Business Profile" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="The link to your listing on Google Maps"></label>
+<label>Facebook<input name="Facebook" inputmode="url" autocapitalize="none" spellcheck="false"></label>
+<label>Instagram<input name="Instagram" inputmode="url" autocapitalize="none" spellcheck="false"></label>
+<label>YouTube<input name="YouTube" inputmode="url" autocapitalize="none" spellcheck="false"></label>
+<label>LinkedIn<input name="LinkedIn" inputmode="url" autocapitalize="none" spellcheck="false"></label>
+<label>TikTok<input name="TikTok" inputmode="url" autocapitalize="none" spellcheck="false"></label>
+<label>X (Twitter)<input name="X" inputmode="url" autocapitalize="none" spellcheck="false"></label>
+<label>Yelp<input name="Yelp" inputmode="url" autocapitalize="none" spellcheck="false"></label>
+<label>Nextdoor<input name="Nextdoor" inputmode="url" autocapitalize="none" spellcheck="false"></label>
+<label class="full">Any others<textarea name="Other links" placeholder="Angi, BBB, Houzz, Pinterest, chamber of commerce…"></textarea></label>
+<label class="full">Who can sign in to your Google Business Profile?<select name="Google profile access"><option value="">Choose one</option><option>I can</option><option>Someone at my business</option><option>A past web designer or company</option><option>I don’t have a profile</option><option>I’m not sure</option></select></label>
+</div></fieldset>
+
+<fieldset id="s-services"><legend>Services</legend>
+<p class="hint">List what you sell or do, with the most important first. A few words on each is plenty.</p>
+<div id="services"></div>
+<button type="button" class="btn add" id="add-service">Add another service</button>
+</fieldset>
+
+<fieldset id="s-customers"><legend>Customers and goals</legend>
+<p class="hint">This shapes the wording and layout of every page.</p>
+<div class="fields">
+<label class="full">Describe your business in a sentence or two<textarea name="About the business"></textarea></label>
+<label>Who is your ideal customer?<textarea name="Ideal customer"></textarea></label>
+<label>Why do people choose you over others?<textarea name="Why customers choose you"></textarea></label>
+<fieldset class="full pick"><legend>What should visitors do on your website?</legend><div>
+<label><input type="checkbox" name="Main goals" value="Call">Call us</label>
+<label><input type="checkbox" name="Main goals" value="Request a quote">Request a quote</label>
+<label><input type="checkbox" name="Main goals" value="Book an appointment">Book an appointment</label>
+<label><input type="checkbox" name="Main goals" value="Buy online">Buy online</label>
+<label><input type="checkbox" name="Main goals" value="Visit in person">Visit in person</label>
+<label><input type="checkbox" name="Main goals" value="Donate">Donate</label>
+<label><input type="checkbox" name="Main goals" value="Apply for a job">Apply for a job</label></div></fieldset>
+<label>What would people type into Google to find you?<textarea name="Search phrases" placeholder="drywall repair Columbus"></textarea></label>
+<label>Main competitors<textarea name="Competitors" placeholder="Names or websites"></textarea></label>
+</div></fieldset>
+
+<fieldset id="s-look"><legend>Logo and style</legend>
+<p class="hint">If we’ve already shown you a design you like, just tell us what you’d change.</p>
+<div class="fields">
+<label>Do you have a logo?<select name="Logo"><option value="">Choose one</option><option>Yes, with the original files</option><option>Yes, but only a picture of it</option><option>Yes, but I’d like it refreshed</option><option>No, I need one</option></select></label>
+<label>Brand colors<input name="Brand colors" placeholder="Names or codes, like navy or #0a62ff"></label>
+<label>Websites you like, and why<textarea name="Websites they like"></textarea></label>
+<label>Anything you don’t want<textarea name="Design dislikes"></textarea></label>
+<label class="full">Changes to the design we showed you<textarea name="Design changes"></textarea></label>
+</div></fieldset>
+
+<fieldset id="s-pages"><legend>Pages and features</legend>
+<p class="hint">Choose what you have in mind. We’ll confirm what’s included in your project before we build anything extra.</p>
+<div class="fields">
+<fieldset class="full pick"><legend>Pages</legend><div>
+<label><input type="checkbox" name="Pages" value="Home">Home</label>
+<label><input type="checkbox" name="Pages" value="About">About</label>
+<label><input type="checkbox" name="Pages" value="Services">Services</label>
+<label><input type="checkbox" name="Pages" value="A page for each service">A page for each service</label>
+<label><input type="checkbox" name="Pages" value="Photo gallery">Photo gallery</label>
+<label><input type="checkbox" name="Pages" value="Reviews">Reviews</label>
+<label><input type="checkbox" name="Pages" value="Team">Team</label>
+<label><input type="checkbox" name="Pages" value="Questions">Questions</label>
+<label><input type="checkbox" name="Pages" value="Blog or news">Blog or news</label>
+<label><input type="checkbox" name="Pages" value="Jobs">Jobs</label>
+<label><input type="checkbox" name="Pages" value="Contact">Contact</label></div></fieldset>
+<fieldset class="full pick"><legend>Features</legend><div>
+<label><input type="checkbox" name="Features" value="Contact or quote form">Contact or quote form</label>
+<label><input type="checkbox" name="Features" value="Online booking">Online booking</label>
+<label><input type="checkbox" name="Features" value="Online payments">Online payments</label>
+<label><input type="checkbox" name="Features" value="Online store">Online store</label>
+<label><input type="checkbox" name="Features" value="Google reviews">Google reviews</label>
+<label><input type="checkbox" name="Features" value="Map">Map</label>
+<label><input type="checkbox" name="Features" value="Video">Video</label>
+<label><input type="checkbox" name="Features" value="Email newsletter">Email newsletter</label>
+<label><input type="checkbox" name="Features" value="Live chat">Live chat</label>
+<label><input type="checkbox" name="Features" value="Second language">Second language</label></div></fieldset>
+<label class="full">Tools the website should connect to<input name="Tools to connect" placeholder="Jobber, Calendly, Square, Mailchimp, QuickBooks…"></label>
+<label class="full">Other pages or features<textarea name="Other pages or features"></textarea></label>
+</div></fieldset>
+
+<fieldset id="s-files"><legend>Photos and files</legend>
+<p class="hint">Send your logo, photos of your work and team, and any brochures or price lists. Original, full-size photos look best.</p>
+<div class="ways">
+<details><summary>Share a link from your phone or computer</summary><ol>
+<li>Put your files in one Google Photos album, or one Google Drive or Dropbox folder.</li>
+<li>Choose Share, then allow anyone with the link to view it.</li>
+<li>Copy the link and paste it in the box below.</li></ol></details>
+<details><summary>Email smaller files</summary><p>Send them to <a href="mailto:info@sharperwebsites.com">info@sharperwebsites.com</a> with your business name in the subject line. For large batches, a shared link works better.</p></details>
+</div>
+<div class="fields">
+<label class="full">Link to your photos and files<textarea name="Links to files" autocapitalize="none" spellcheck="false"></textarea></label>
+<label>Who will write the text?<select name="Who writes the text"><option value="">Choose one</option><option>I’d like Sharper Websites to write it</option><option>I’ll write it</option><option>Use the text on my current website</option><option>Let’s talk about it</option></select></label>
+<label>Photos<select name="Photos"><option value="">Choose one</option><option>I have good photos</option><option>I have a few</option><option>I need stock photos</option><option>I need a photographer</option></select></label>
+<label class="full">Favorite customer reviews<textarea name="Customer reviews" placeholder="Paste a few, or tell us where to find them"></textarea></label>
+</div></fieldset>
+
+<fieldset id="s-launch"><legend>Launch</legend>
+<div class="fields">
+<label>When would you like to launch?<input name="Launch date" type="date"></label>
+<label>Is there a reason for that date?<input name="Reason for launch date" placeholder="Grand opening, busy season, event…"></label>
+<label>Who will look after the website afterwards?<select name="Care after launch"><option value="">Choose one</option><option>Sharper Websites</option><option>Me or my team</option><option>Let’s talk about it</option></select></label>
+<label>Best days and times to talk<input name="Best times to talk"></label>
+<label class="full">Anything else we should know?<textarea name="Anything else"></textarea></label>
+</div></fieldset>
+
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<div id="needed" tabindex="-1" role="group" aria-labelledby="needed-h" hidden>
+<h3 id="needed-h">Almost there. We need a few more answers.</h3>
+<p>We can’t put your new website online without these, because we use them to connect your domain and move you safely from your current hosting. If you don’t know, choose “I’m not sure” where it’s offered, and we’ll help you find out.</p>
+<ul></ul>
+</div>
+<div class="send">
+<button class="btn" id="send">Send my answers</button>
+<button type="button" class="link" id="copy">Copy my answers</button>
+<button type="button" class="link" id="clear">Clear the form</button>
+<p class="done" role="status"></p>
+</div>
+</form>
+
+<div id="thanks" tabindex="-1" hidden>
+<h2>Thank you. We have what we need to start.</h2>
+<p class="lede">We’ll read through your answers and get in touch about the next steps. If you think of anything else, call <a href="tel:+16145569148">614-556-9148</a> or email <a href="mailto:info@sharperwebsites.com">info@sharperwebsites.com</a>.</p>
+</div>
+</div></section>
+</main>
+<footer class="ft"><div class="wrap ft-in"><p>© 2026 Sharper Websites</p></div></footer>
+<template id="service-row"><fieldset class="svcrow"><legend></legend><div class="fields">
+<label>Service<input data-part="name"></label>
+<label>Details<textarea data-part="info" placeholder="What’s included, prices if you show them…"></textarea></label>
+</div><button type="button" class="link remove">Remove</button></fieldset></template>
+<script src="js/onboarding.js?v=1"></script>
+</body>
+</html>

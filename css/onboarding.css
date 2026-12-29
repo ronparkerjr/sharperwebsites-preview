@@ -1,0 +1,81 @@
+/* New client form (client-onboarding.html). Colours and type come from style.css. */
+.onb [hidden]{display:none!important}
+.onb .tel{display:block;margin-left:auto;padding:10px 0}
+.ob-head{color:#fff;padding:clamp(40px,6vw,84px) 0 clamp(48px,6vw,88px)}
+.ob-head h1{font-size:clamp(2.2rem,5.2vw,4.8rem)}
+.ob-head .lede{color:#c9d8ec;margin-top:24px}
+.ob-body{background:var(--paper);padding:clamp(40px,5vw,72px) 0 clamp(72px,8vw,112px)}
+.ob-body>.wrap{display:grid;grid-template-columns:240px minmax(0,840px);gap:40px 72px;align-items:start}
+
+.toc{position:sticky;top:104px}
+.toc ol,.onb ul{list-style:none;padding:0}
+.toc a{display:flex;align-items:center;min-height:42px;font-weight:600;text-decoration:none}
+.toc a:hover{color:var(--deep);text-decoration:underline;text-underline-offset:5px}
+
+#onboard{display:grid;gap:72px}
+.onb fieldset{border:0;margin:0;padding:0;min-width:0}
+#onboard>fieldset{scroll-margin-top:24px}
+#onboard>fieldset>legend{padding:0;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;font-stretch:115%;line-height:1.05;letter-spacing:-.03em}
+.onb .hint{margin:12px 0 24px;color:#334660;max-width:38em;text-wrap:pretty}
+.onb legend+.fields{margin-top:24px}
+.onb h3{font-size:1.45rem;font-weight:800;font-stretch:110%;line-height:1.15;letter-spacing:-.02em;margin:40px 0 18px}
+.note{display:grid;gap:8px;background:#dbe8fb;border-radius:16px;padding:22px 26px}
+
+.onb .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
+.onb .full{grid-column:1/-1}
+.onb .fields label:not(.pick label){display:grid;gap:6px;align-content:start;font-weight:700;line-height:1.35}
+#onboard :is(input:not([type=radio],[type=checkbox]),select,textarea){width:100%;min-width:0;min-height:52px;border:2px solid #7288a5;border-radius:12px;background:#fff;color:var(--ink);padding:11px 14px;font:400 1.0625rem/1.45 Archivo,Arial,sans-serif}
+#onboard textarea{min-height:104px;resize:vertical}
+#onboard ::placeholder{color:#5b6c85;opacity:1}
+#onboard :is(input,select,textarea):focus{outline:3px solid var(--cyan);outline-offset:0;border-color:var(--blue)}
+
+/* choices */
+.pick legend{padding:0;margin-bottom:10px;font-weight:700;line-height:1.35}
+.pick>div{display:flex;flex-wrap:wrap;gap:10px}
+.pick label{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 20px 8px 15px;border:2px solid #b9c8dc;border-radius:99px;background:#fff;font-weight:600;line-height:1.25;cursor:pointer}
+@media (hover:hover){.pick label:hover{border-color:var(--blue)}}
+.pick label:has(:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.pick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.pick label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}.pick input:focus-visible{outline:0}
+
+/* services, files */
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-weight:700;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.link:hover,.onb main a:hover{color:var(--deep)}
+#services{display:grid;gap:32px}
+.svcrow legend{padding:0;margin-bottom:12px;font-size:1.2rem;font-weight:800}
+.onb .svcrow legend+.fields{margin-top:0}
+.onb .add{margin-top:22px;background:var(--ink)}.onb .add:hover{background:var(--ink2)}
+.ways{margin-bottom:26px}
+.ways details{border-bottom:2px solid #c6d5e8}
+.ways summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font-size:1.15rem;font-weight:700;cursor:pointer;list-style:none}
+.ways summary::-webkit-details-marker{display:none}
+.ways summary::after{content:"";flex:none;width:11px;height:11px;margin-right:8px;border:solid var(--blue);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ways [open] summary::after{transform:rotate(225deg)}
+.ways ol{display:grid;gap:6px;padding:0 20px 24px 22px}.ways p{padding-bottom:24px}
+
+/* must-have questions */
+.key,#needed{background:#fff6dc;border:2px solid #ffc02e;border-radius:20px;padding:24px 26px 28px}
+.key .why{margin-bottom:22px;max-width:40em;text-wrap:pretty}
+.key .why b{display:block;font-size:1.25rem;font-weight:800;line-height:1.25;margin-bottom:6px}
+.onb .after{margin-top:26px}
+.tip{background:#fff;border-radius:12px;padding:14px 18px}
+.miss:not(.pick)>:is(input,select),.miss.pick>div>label{box-shadow:0 0 0 3px #b3261e}
+.miss::after{content:"We need this one to launch your website.";font-size:1rem;font-weight:600;color:#b3261e}
+.miss.pick::after{display:block;margin-top:12px}
+#needed{scroll-margin-top:24px}#needed:focus{outline:0}
+.onb #needed h3{margin:0 0 10px}#needed ul{margin-top:12px}
+
+.hp{position:absolute;left:-9999px}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.send .done{flex:1 0 100%;font-weight:700}
+.send .btn:disabled{opacity:.6;cursor:default}
+#thanks{grid-column:1/-1;padding-block:20px 60px;scroll-margin-top:40px}#thanks:focus{outline:0}
+#thanks h2{max-width:14em;margin-bottom:22px}
+
+@media (max-width:1040px){.ob-body>.wrap{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media (max-width:620px){
+  .onb .fields{grid-template-columns:minmax(0,1fr)}
+  .send .btn{width:100%}
+  .key,#needed{padding:20px 16px 22px}
+  .onb .top-in{gap:16px}.onb .logo img{width:176px}
+}
